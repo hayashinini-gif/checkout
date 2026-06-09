@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bebelé — Checkout</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img  src="Images/Trans-01.png"></img>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <h1>Checkout</h1>
+    <p>Fill in your details below to complete your order.</p>
+  </div>
+
+  <main class="main-layout">
+
+    <div class="form-side">
+
+
+      <div class="form-section">
+
+        <h2 class="section-title">
+          <span class="section-number">1</span>
+          Contact Information
+        </h2>
+
+        <div class="two-columns">
+
+          <div class="field">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input type="text" id="firstName" placeholder="Haya" />
+            <p class="error-msg" id="error-firstName"></p>
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input type="text" id="lastName" placeholder="SH" />
+            <p class="error-msg" id="error-lastName"></p>
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="haya@example.com" />
+          <p class="error-msg" id="error-email"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000" />
+          <p class="error-msg" id="error-phone"></p>
+        </div>
+
+      </div>
+
+      <div class="form-section">
+
+        <h2 class="section-title">
+          <span class="section-number">2</span>
+          Shipping Address
+        </h2>
+
+        <div class="field">
+          <label for="street">Street Address <span class="required">*</span></label>
+          <input type="text" id="street" placeholder="123 Maple Street" />
+          <p class="error-msg" id="error-street"></p>
+        </div>
+
+        <div class="field">
+          <label for="apartment">Apartment / Suite <span class="optional">(optional)</span></label>
+          <input type="text" id="apartment" placeholder="Apt 4B" />
+        </div>
+
+        <div class="two-columns">
+
+          <div class="field">
+            <label for="city">City <span class="required">*</span></label>
+            <input type="text" id="city" placeholder="New York" />
+            <p class="error-msg" id="error-city"></p>
+          </div>
+
+          <div class="field">
+            <label for="state">State <span class="required">*</span></label>
+            <input type="text" id="state" placeholder="NY" />
+            <p class="error-msg" id="error-state"></p>
+          </div>
+
+        </div>
+
+        <div class="two-columns">
+
+          <div class="field">
+            <label for="zip">ZIP Code <span class="required">*</span></label>
+            <input type="text" id="zip" placeholder="10001" />
+            <p class="error-msg" id="error-zip"></p>
+          </div>
+
+          <div class="field">
+            <label for="country">Country <span class="required">*</span></label>
+            <select id="country">
+              <option value="">Select country...</option>
+              <option value="US">United States</option>
+              <option value="GB">United Kingdom</option>
+              <option value="CA">Canada</option>
+              <option value="LB">Lebanon</option>
+              <option value="AE">UAE</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="AU">Australia</option>
+            </select>
+            <p class="error-msg" id="error-country"></p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="form-section">
+
+        <h2 class="section-title">
+          <span class="section-number">3</span>
+          Payment Method
+        </h2>
+
+        <div class="field">
+          <label for="cardName">Name on Card <span class="required">*</span></label>
+
+          <input
+            type="text"
+            id="cardName"
+            placeholder=" Haya SH "
+          />
+          <p class="error-msg" id="error-cardName"></p>
+        </div>
+
+        <div class="field">
+          <label for="cardNumber">Card Number <span class="required">*</span></label>
+
+          <input
+            type="text"
+            id="cardNumber"
+            placeholder="1234 5678 9012 3456"
+            maxlength="19"
+            oninput="formatCardNumber(this)"
+          />
+          <p class="error-msg" id="error-cardNumber"></p>
+        </div>
+
+        <div class="two-columns">
+
+          <div class="field">
+            <label for="cardExpiry">Expiry Date <span class="required">*</span></label>
+   
+            <input
+              type="text"
+              id="cardExpiry"
+              placeholder="MM/YY"
+              maxlength="5"
+              oninput="formatExpiry(this)"
+            />
+            <p class="error-msg" id="error-cardExpiry"></p>
+          </div>
+
+          <div class="field">
+            <label for="cardCVV">
+              CVV <span class="required">*</span>
+              <button type="button" class="cvv-help-btn" onclick="toggleCVVTip()">?</button>
+            </label>
+            <input type="text" id="cardCVV" placeholder="•••" maxlength="4" />
+            <div class="cvv-tip" id="cvvTip">
+              The 3 or 4 digit code on the back of your card.
+            </div>
+            <p class="error-msg" id="error-cardCVV"></p>
+          </div>
+
+        </div>
+
+        <div class="trust-badges">
+          <span>🔒 SSL Secured</span>
+          <span>💳 Visa</span>
+          <span>💳 Mastercard</span>
+          <span>🅿️ PayPal</span>
+        </div>
+
+      </div>
+
+      <div class="action-buttons">
+
+        <button class="btn-cancel" onclick="cancelOrder()">
+          ✕ Cancel
+        </button>
+
+        <button class="btn-place-order" id="placeOrderBtn" onclick="placeOrder()">
+          Place Order 🛒
+        </button>
+
+      </div>
+
+
+    </div>
+
+    <div class="summary-side">
+
+      <div class="summary-box">
+
+        <h2 class="summary-title">Your Order</h2>
+        <div class="product-list">
+          <div class="product-item">
+            <div class="product-image" style="background: #FDF3DC;">🧸</div>
+            <div class="product-info">
+              <p class="product-name">Honey Bear Romper</p>
+              <p class="product-meta">Size: 6–9M · Qty: 1</p>
+            </div>
+            <p class="product-price">$24.99</p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-image" style="background: #FDE8E8;">🦋</div>
+            <div class="product-info">
+              <p class="product-name">Butterfly Onesie Set</p>
+              <p class="product-meta">Size: 3–6M · Qty: 2</p>
+            </div>
+            <p class="product-price">$39.98</p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-image" style="background: #E8F4FD;">🌙</div>
+            <div class="product-info">
+              <p class="product-name">Moon & Stars Sleepsuit</p>
+              <p class="product-meta">Size: 0–3M · Qty: 1</p>
+            </div>
+            <p class="product-price">$19.99</p>
+          </div>
+
+        </div>
+
+        <div class="price">
+
+          <div class="price-row">
+            <span>Subtotal</span>
+            <span>$84.96</span>
+          </div>
+
+          <div class="price-row">
+            <span>Shipping</span>
+            <span class="free-text">Free</span>
+          </div>
+
+          <div class="price-divider"></div>
+
+          <div class="price-row total-row">
+            <span>Total</span>
+            <span id="totalPrice">$84.96</span>
+          </div>
+
+        </div>
+
+        <div class="reassurance">
+          <p>✈️ Free shipping on orders over $50</p>
+          <p>💸 30-day hassle-free returns</p>
+          <p>☘️  100% organic cotton fabrics</p>
+        </div>
+
+      </div>
+    </div>
+
+
+  </main>
+
+  <div class="popup-overlay" id="successPopup">
+    <div class="popup-box">
+      <div class="popup-icon">🥳</div>
+      <h2>Order Confirmed!</h2>
+      <p>Thank you for shopping with <strong>Bebelé</strong>!</p>
+      <p>Your order <strong>#BEB-<span id="orderNumber">00000</span></strong> is on its way.</p>
+      <p class="popup-email">Confirmation sent to: <span id="confirmEmail">—</span></p>
+      <button class="btn-place-order" onclick="window.location.reload()">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="failurePopup">
+    <div class="popup-box failure">
+      <div class="popup-icon">😟</div>
+      <h2>Payment Failed</h2>
+      <p>We couldn't process your payment.</p>
+      <p>Please check your card details and try again.</p>
+      <ul class="failure-reasons">
+        <li>Card may be expired</li>
+        <li>Insufficient funds</li>
+        <li>Incorrect card number</li>
+      </ul>
+      <button class="btn-cancel" onclick="closePopup()">Try Again</button>
+    </div>
+  </div>
+
+  <div class="action-buttons action-buttons-mobile">
+    <button class="btn-cancel" onclick="cancelOrder()">
+      ✕ Cancel
+    </button>
+    <button class="btn-place-order" id="placeOrderBtnMobile" onclick="placeOrder()">
+      Place Order 🛒
+    </button>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Bebelé Babywear · <a href="#">Privacy</a> · <a href="#">Help</a></p>
+  </footer>
+  <script src="validation.js"></script>
+  <script src="checkout.js"></script>
+
+</body>
+</html>
